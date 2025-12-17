@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Register • Plant Care{% endblock %}
+
+{% block content %}
+<section class="section-header">
+    <div>
+        <h2>Create Account</h2>
+        <p class="subtitle">Password will be stored using Caesar cipher (demo).</p>
+    </div>
+</section>
+
+<div class="card form-card">
+    <form method="POST" action="{{ url_for('main.register') }}" class="form">
+        {% if error %}
+            <p class="subtitle" style="color:#b91c1c; margin-bottom:8px;">{{ error }}</p>
+        {% endif %}
+
+        <div class="form-group">
+            <label for="username">Username</label>
+            <input
+                type="text"
+                id="username"
+                name="username"
+                required
+                placeholder="Choose a username">
+        </div>
+
+        <div class="form-group">
+            <label for="password">Password</label>
+            <input
+                type="password"
+                id="password"
+                name="password"
+                required
+                placeholder="Choose a password">
+            <small class="help-text">
+                For learning: we encrypt this using Caesar cipher (shift 3) before saving to the database.
+            </small>
+        </div>
+
+        <div class="form-actions">
+            <a href="{{ url_for('main.login') }}" class="btn btn-secondary">Back to login</a>
+            <button type="submit" class="btn">Sign up</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

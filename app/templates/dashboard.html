@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Dashboard • Plant Care{% endblock %}
+
+{% block content %}
+<section class="section-header">
+    <div>
+        <h2>Your Plants</h2>
+        <p class="subtitle">See which plants need water.</p>
+    </div>
+    <a href="{{ url_for('main.add_plant_view') }}" class="btn">+ Add New Plant</a>
+</section>
+
+{% if plants %}
+<div class="card">
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Plant</th>
+                <th>Water every</th>
+                <th>Last watered</th>
+                <th>Next watering</th>
+                <th>Status</th>
+                <th>Notes</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for plant in plants %}
+            <tr>
+                <td>{{ plant.plant_name }}</td>
+                <td>{{ plant.watering_frequency }} days</td>
+                <td>{{ plant.last_watered.strftime("%d %b %Y") }}</td>
+                <td>{{ plant.next_watering.strftime("%d %b %Y") }}</td>
+                <td>
+                    {% if plant.overdue %}
+                        <span class="badge badge-danger">Needs Water</span>
+                    {% elif plant.next_watering == current_date %}
+                        <span class="badge badge-warning">Water Today</span>
+                    {% else %}
+                        <span class="badge badge-success">All Good</span>
+                    {% endif %}
+                </td>
+                <td>
+                    {% if plant.notes_plain %}
+                        {{ plant.notes_plain }}
+                    {% else %}
+                        <span class="subtitle">-</span>
+                    {% endif %}
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<div class="empty-state card">
+    <h3>No plants yet</h3>
+    <p>Add a plant to start tracking.</p>
+    <a href="{{ url_for('main.add_plant_view') }}" class="btn">Add a Plant</a>
+</div>
+{% endif %}
+{% endblock %}

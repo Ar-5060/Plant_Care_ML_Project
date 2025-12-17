@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Login • Plant Care{% endblock %}
+
+{% block content %}
+<section class="section-header">
+    <div>
+        <h2>Login</h2>
+        <p class="subtitle">Sign in to manage your plants.</p>
+    </div>
+</section>
+
+<div class="card form-card">
+    <form method="POST" action="{{ url_for('main.login') }}" class="form">
+        {% if error %}
+            <p class="subtitle" style="color:#b91c1c; margin-bottom:8px;">{{ error }}</p>
+        {% endif %}
+
+        <div class="form-group">
+            <label for="username">Username</label>
+            <input
+                type="text"
+                id="username"
+                name="username"
+                required
+                value="{{ username or '' }}"
+                placeholder="Enter your username">
+        </div>
+
+        <div class="form-group">
+            <label for="password">Password (stored with Caesar cipher)</label>
+            <input
+                type="password"
+                id="password"
+                name="password"
+                required
+                placeholder="Enter your password">
+        </div>
+
+        <div class="form-actions">
+            <a href="{{ url_for('main.register') }}" class="btn btn-secondary">Create account</a>
+            <button type="submit" class="btn">Login</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Plant Care{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="nav-left">
+        <span class="logo">🌱</span>
+        <span class="logo-text">Plant Care</span>
+    </div>
+    <nav class="nav-links">
+        {% if session.get('username') %}
+            <a href="{{ url_for('main.dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('main.add_plant_view') }}">Add Plant</a>
+            <span class="nav-username">Hi, {{ session['username'] }}</span>
+            <a href="{{ url_for('main.logout') }}">Logout</a>
+        {% else %}
+            <a href="{{ url_for('main.login') }}">Login</a>
+            <a href="{{ url_for('main.register') }}" class="btn btn-small">Sign up</a>
+        {% endif %}
+    </nav>
+</header>
+
+<main class="page-container">
+    {% block content %}{% endblock %}
+</main>
+
+<footer class="footer">
+    <p>Plant Care Reminder • Caesar Cipher By Anisur Rahman</p>
+</footer>
+
+</body>
+</html>
